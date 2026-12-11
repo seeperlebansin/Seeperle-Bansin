@@ -24,18 +24,11 @@
   box-shadow:0 15px 40px rgba(22,58,82,.15);
   font-family:Georgia,serif;
 }
-
-/* Originalbild mit Ostsee und Anker */
 .seeperle-calendar-header{
   width:100%;
   aspect-ratio:1024/355;
-  background-image:url('kalender-dezember-2026.png');
-  background-size:100% auto;
-  background-position:center top;
-  background-repeat:no-repeat;
+  background:url('kalender-dezember-2026.png') center top/100% auto no-repeat;
 }
-
-/* Monatsnavigation */
 .seeperle-month-navigation{
   background:#204c70;
   display:flex;
@@ -45,9 +38,8 @@
   padding:18px;
   color:white;
 }
-
 .seeperle-month-navigation button{
-  background:#fff;
+  background:white;
   color:#204c70;
   border:0;
   border-radius:8px;
@@ -55,39 +47,19 @@
   font-weight:bold;
   cursor:pointer;
 }
-
 .seeperle-month-navigation button:disabled{
   opacity:.35;
   cursor:default;
 }
-
-.seeperle-month-navigation button:focus-visible{
-  outline:3px solid #e1ad45;
-  outline-offset:3px;
-}
-
-#seeperle-month-title{
-  text-align:center;
-  font-size:clamp(16px,3vw,25px);
-  letter-spacing:1px;
-}
-
-/* Kalender */
 .seeperle-calendar-body{
   padding:20px;
-  background:linear-gradient(
-    180deg,
-    #f8f1e6,
-    #fffaf2
-  );
+  background:linear-gradient(#f8f1e6,#fffaf2);
 }
-
 .seeperle-calendar-grid{
   display:grid;
   grid-template-columns:repeat(7,minmax(0,1fr));
   gap:3px;
 }
-
 .seeperle-day{
   min-width:0;
   min-height:70px;
@@ -97,68 +69,68 @@
   align-items:center;
   justify-content:center;
   color:#245b3c;
-  font-family:Georgia,serif;
-  border:1px solid #fff;
+  border:1px solid white;
   border-radius:4px;
+  font:700 16px Georgia,serif;
 }
-
+button.seeperle-day{
+  width:100%;
+  cursor:pointer;
+}
+button.seeperle-day:focus-visible{
+  outline:3px solid #e1ad45;
+  outline-offset:-3px;
+}
 .seeperle-day.booked{
   background:#c7d9e9;
   color:#17466d;
 }
-
+.seeperle-day.selected{
+  background:#2a8c8c;
+  color:white;
+}
+.seeperle-day.in-range{
+  background:#b2dfd4;
+  color:#164c44;
+}
 .seeperle-day.empty{
   background:transparent;
   border:0;
 }
-
 .seeperle-weekday{
   background:#204c70;
   color:white;
   text-align:center;
   padding:10px 2px;
-  font-family:Arial,sans-serif;
-  font-size:12px;
-  font-weight:bold;
+  font:700 12px Arial,sans-serif;
 }
-
-.seeperle-date{
-  font-size:20px;
-  font-weight:bold;
-}
-
-.seeperle-symbol{
-  font-size:20px;
-  margin-top:4px;
-}
-
+.seeperle-symbol{font-size:20px;margin-top:4px}
 .seeperle-status{
   font:700 10px Arial,sans-serif;
-  letter-spacing:.4px;
 }
-
 .seeperle-legend{
   display:flex;
   justify-content:center;
   gap:25px;
   padding:20px 5px;
   font-family:Arial,sans-serif;
-  font-weight:bold;
-  color:#204c70;
 }
-
-.seeperle-calendar-footer{
+.seeperle-price{
+  background:white;
+  padding:25px;
+  margin-top:20px;
+  border-radius:15px;
   text-align:center;
-  padding:20px;
-  border-top:1px solid #dccbb3;
+  border:1px solid #dce5e7;
+}
+.seeperle-price strong{
+  font-size:28px;
   color:#204c70;
 }
-
 @media(max-width:560px){
   .seeperle-calendar-body{padding:8px}
   .seeperle-calendar-grid{gap:2px}
-  .seeperle-day{min-height:52px}
-  .seeperle-date{font-size:15px}
+  .seeperle-day{min-height:52px;font-size:14px}
   .seeperle-symbol{font-size:15px}
   .seeperle-status{font-size:8px}
   .seeperle-weekday{font-size:10px}
@@ -172,23 +144,19 @@
   <span class="eyebrow">Verfügbarkeit</span>
   <h2>Unser Belegungskalender</h2>
 
+  <p class="lead">
+    Wählen Sie Ihren gewünschten Reisezeitraum.
+    Die Preisberechnung erfolgt automatisch.
+  </p>
+
   <div class="seeperle-calendar">
 
     <div class="seeperle-calendar-header"></div>
 
     <div class="seeperle-month-navigation">
-
-      <button id="seeperle-prev" type="button">
-        ❮ Zurück
-      </button>
-
-      <strong id="seeperle-month-title"
-              aria-live="polite"></strong>
-
-      <button id="seeperle-next" type="button">
-        Weiter ❯
-      </button>
-
+      <button id="seeperle-prev" type="button">❮ Zurück</button>
+      <strong id="seeperle-month-title" aria-live="polite"></strong>
+      <button id="seeperle-next" type="button">Weiter ❯</button>
     </div>
 
     <div class="seeperle-calendar-body">
@@ -201,42 +169,181 @@
         <span>🔵 GEBUCHT</span>
       </div>
 
-      <div class="seeperle-calendar-footer">
-        ⚓ Seeperle Bansin<br>
-        <small>Verfügbarkeit auf Anfrage</small>
+      <div class="seeperle-price" aria-live="polite">
+
+        <h3>⚓ Ihr Urlaub in der Seeperle</h3>
+
+        <p id="seeperle-selection">
+          Bitte wählen Sie Anreise und Abreise.
+        </p>
+
+        <p id="seeperle-nights"></p>
+
+        <strong id="seeperle-total">0,00 €</strong>
+
+        <p class="note">
+          Inklusive 80 € Endreinigung.
+          Preis vorbehaltlich Bestätigung.
+        </p>
+
+        <button id="seeperle-request"
+                type="button"
+                class="btn btn-primary"
+                disabled>
+          Urlaub anfragen
+        </button>
+
+        <button id="seeperle-reset"
+                type="button"
+                class="btn"
+                style="background:#e9eeee;margin-top:8px;">
+          Auswahl zurücksetzen
+        </button>
+
       </div>
 
     </div>
-
   </div>
-
 </div>
 
 <script>
 (function(){
 
-const root=document.querySelector("#kalender");
+const root=document.getElementById("kalender");
 const grid=root.querySelector("#seeperle-days");
 const title=root.querySelector("#seeperle-month-title");
 const prev=root.querySelector("#seeperle-prev");
 const next=root.querySelector("#seeperle-next");
+const selection=root.querySelector("#seeperle-selection");
+const nightsText=root.querySelector("#seeperle-nights");
+const totalText=root.querySelector("#seeperle-total");
+const request=root.querySelector("#seeperle-request");
+const reset=root.querySelector("#seeperle-reset");
 
 let monthIndex=0;
+let arrivalDate=null;
+let departureDate=null;
 
 const bookings=[
   ["2026-12-28","2027-01-04"]
 ];
 
 function dateKey(y,m,d){
-  return y+"-"+
-    String(m+1).padStart(2,"0")+"-"+
-    String(d).padStart(2,"0");
+  return y+"-"+String(m+1).padStart(2,"0")+
+    "-"+String(d).padStart(2,"0");
+}
+
+function parseDate(key){
+  const [y,m,d]=key.split("-").map(Number);
+  return new Date(Date.UTC(y,m-1,d));
+}
+
+function dateLabel(key){
+  return parseDate(key).toLocaleDateString(
+    "de-DE",{timeZone:"UTC"}
+  );
 }
 
 function isBooked(date){
   return bookings.some(([start,end])=>
     date>=start && date<=end
   );
+}
+
+function nightsBetween(start,end){
+  return Math.round(
+    (parseDate(end)-parseDate(start))/86400000
+  );
+}
+
+function nightlyRate(key){
+  const month=Number(key.slice(5,7));
+
+  if([1,2,3,4,11].includes(month)) return 100;
+  if([6,7,8].includes(month)) return 150;
+  return 120;
+}
+
+function calculatePrice(start,end){
+  let total=80;
+  let current=parseDate(start);
+  const last=parseDate(end);
+
+  while(current<last){
+    const key=current.toISOString().slice(0,10);
+    total+=nightlyRate(key);
+    current.setUTCDate(current.getUTCDate()+1);
+  }
+
+  return total;
+}
+
+function rangeAvailable(start,end){
+  let current=parseDate(start);
+  const last=parseDate(end);
+
+  while(current<last){
+    if(isBooked(current.toISOString().slice(0,10))){
+      return false;
+    }
+    current.setUTCDate(current.getUTCDate()+1);
+  }
+  return true;
+}
+
+function updateSelection(){
+  request.disabled=!(arrivalDate && departureDate);
+
+  if(!arrivalDate){
+    selection.textContent="Bitte wählen Sie Ihre Anreise.";
+    nightsText.textContent="";
+    totalText.textContent="0,00 €";
+    return;
+  }
+
+  if(!departureDate){
+    selection.textContent=
+      "Anreise: "+dateLabel(arrivalDate)+
+      " | Bitte Abreise wählen.";
+    nightsText.textContent="";
+    totalText.textContent="0,00 €";
+    return;
+  }
+
+  const nights=nightsBetween(arrivalDate,departureDate);
+  const total=calculatePrice(arrivalDate,departureDate);
+
+  selection.textContent=
+    dateLabel(arrivalDate)+" bis "+dateLabel(departureDate);
+
+  nightsText.textContent=nights+" Übernachtungen";
+
+  totalText.textContent=total.toLocaleString("de-DE",{
+    style:"currency",
+    currency:"EUR"
+  });
+}
+
+function chooseDate(key){
+
+  if(isBooked(key)) return;
+
+  if(!arrivalDate || departureDate){
+    arrivalDate=key;
+    departureDate=null;
+  }else if(key<=arrivalDate){
+    arrivalDate=key;
+  }else if(rangeAvailable(arrivalDate,key)){
+    departureDate=key;
+  }else{
+    selection.textContent=
+      "Im gewählten Zeitraum liegt eine Buchung. "+
+      "Bitte wählen Sie andere Termine.";
+    return;
+  }
+
+  updateSelection();
+  render();
 }
 
 function render(){
@@ -246,56 +353,66 @@ function render(){
   const month=absoluteMonth%12;
 
   title.textContent=new Intl.DateTimeFormat("de-DE",{
-    month:"long",
-    year:"numeric"
+    month:"long",year:"numeric"
   }).format(new Date(year,month,1));
 
   grid.replaceChildren();
 
-  const weekdays=["MO","DI","MI","DO","FR","SA","SO"];
-
-  weekdays.forEach(day=>{
+  ["MO","DI","MI","DO","FR","SA","SO"].forEach(day=>{
     const cell=document.createElement("div");
     cell.className="seeperle-weekday";
     cell.textContent=day;
     grid.appendChild(cell);
   });
 
-  const firstDay=
-    (new Date(year,month,1).getDay()+6)%7;
+  const first=(new Date(year,month,1).getDay()+6)%7;
+  const days=new Date(year,month+1,0).getDate();
 
-  const daysInMonth=
-    new Date(year,month+1,0).getDate();
-
-  for(let i=0;i<firstDay;i++){
+  for(let i=0;i<first;i++){
     const cell=document.createElement("div");
     cell.className="seeperle-day empty";
     grid.appendChild(cell);
   }
 
-  for(let day=1;day<=daysInMonth;day++){
+  for(let day=1;day<=days;day++){
 
-    const date=dateKey(year,month,day);
-    const booked=isBooked(date);
+    const key=dateKey(year,month,day);
+    const booked=isBooked(key);
 
-    const cell=document.createElement("div");
-    cell.className="seeperle-day"+
-      (booked?" booked":"");
+    const cell=document.createElement("button");
+    cell.type="button";
+    cell.className="seeperle-day";
 
-    const dateText=document.createElement("div");
-    dateText.className="seeperle-date";
-    dateText.textContent=
-      String(day).padStart(2,"0")+".";
+    if(booked) cell.classList.add("booked");
 
-    const symbol=document.createElement("div");
+    if(key===arrivalDate || key===departureDate){
+      cell.classList.add("selected");
+    }else if(arrivalDate && departureDate &&
+             key>arrivalDate && key<departureDate){
+      cell.classList.add("in-range");
+    }
+
+    const number=document.createElement("span");
+    number.textContent=String(day).padStart(2,"0")+".";
+
+    const symbol=document.createElement("span");
     symbol.className="seeperle-symbol";
     symbol.textContent=booked?"▣":"✓";
 
-    const status=document.createElement("div");
+    const status=document.createElement("span");
     status.className="seeperle-status";
     status.textContent=booked?"GEBUCHT":"FREI";
 
-    cell.append(dateText,symbol,status);
+    cell.append(number,symbol,status);
+
+    cell.disabled=booked;
+    cell.setAttribute(
+      "aria-label",
+      dateLabel(key)+(booked?", gebucht":", frei")
+    );
+
+    cell.addEventListener("click",()=>chooseDate(key));
+
     grid.appendChild(cell);
   }
 
@@ -304,19 +421,34 @@ function render(){
 }
 
 prev.addEventListener("click",()=>{
-  if(monthIndex>0){
-    monthIndex--;
-    render();
-  }
+  if(monthIndex>0){monthIndex--;render();}
 });
 
 next.addEventListener("click",()=>{
-  if(monthIndex<12){
-    monthIndex++;
-    render();
-  }
+  if(monthIndex<12){monthIndex++;render();}
 });
 
+reset.addEventListener("click",()=>{
+  arrivalDate=null;
+  departureDate=null;
+  updateSelection();
+  render();
+});
+
+request.addEventListener("click",()=>{
+
+  if(!arrivalDate || !departureDate) return;
+
+  document.getElementById("arrival").value=arrivalDate;
+  document.getElementById("departure").value=departureDate;
+
+  document.getElementById("kontakt").scrollIntoView({
+    behavior:"smooth"
+  });
+
+});
+
+updateSelection();
 render();
 
 })();

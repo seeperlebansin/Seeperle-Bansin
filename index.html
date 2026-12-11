@@ -11,7 +11,318 @@
 <section class="section" id="wohnen"><div class="wrap intro-grid"><div><span class="eyebrow">Ankommen und wohlfühlen</span><h2>Ihr Rückzugsort zwischen See und Ostsee</h2><p class="lead">Offener Wohnbereich, voll ausgestattete Küche, zwei Schlafzimmer, modernes Bad und eigene Terrasse mit Grill.</p><div class="amenities"><div class="amenity"><i>🚲</i><b>2 Fahrräder</b><span>inklusive</span></div><div class="amenity"><i>🔥</i><b>Terrasse</b><span>mit Grill</span></div><div class="amenity"><i>📶</i><b>WLAN</b><span>kostenlos</span></div><div class="amenity"><i>📺</i><b>Großer TV</b><span>in jedem Zimmer</span></div><div class="amenity"><i>🧺</i><b>Waschmaschine</b></div><div class="amenity"><i>🚿</i><b>Dusche</b><span>ebenerdig</span></div><div class="amenity"><i>🍳</i><b>Küche</b><span>voll ausgestattet</span></div><div class="amenity"><i>🛏️</i><b>2 Doppelbetten</b></div></div></div><div class="photo-card"><img src="Sally KI (2).png" alt="Wohnbereich der Seeperle Bansin"></div></div></section>
 <section class="section" id="bilder" style="background:#f1f6f6"><div class="wrap"><span class="eyebrow">Einblicke</span><h2>Bilder der Seeperle</h2><div class="gallery"><figure><img src="wohnzimmer mit heller couch.jpeg" alt="Wohnzimmer"><figcaption>Wohnen &amp; Essen</figcaption></figure><figure><img src="Airbnb KI (2).png" alt="Schlafzimmer"><figcaption>Schlafzimmer</figcaption></figure><figure><img src="schlafzimmer mit teppich.jpeg" alt="Schlafzimmer"><figcaption>Schlafzimmer</figcaption></figure><figure><img src="Sally KI (4).png" alt="Küche"><figcaption>Küche</figcaption></figure><figure><img src="Airbnb (1).jpg" alt="Außenansicht"><figcaption>Seeperle Bansin</figcaption></figure></div></div></section>
 <section class="section" id="preise"><div class="wrap"><span class="eyebrow">Transparent buchen</span><h2>Preise pro Nacht</h2><div class="prices"><article class="price"><h3>Nebensaison</h3><div class="amount">100 €</div><p>Januar, Februar, März, April und November</p></article><article class="price featured"><h3>Hauptsaison</h3><div class="amount">150 €</div><p>Juni, Juli und August</p></article><article class="price"><h3>Zwischensaison</h3><div class="amount">120 €</div><p>Mai, September, Oktober und Dezember</p></article></div><div class="cleaning-cost"><div class="cleaning-icon">🧹</div><div><h3>Zusätzliche Kosten</h3><p><strong>Endreinigung: 80 € pro Aufenthalt</strong></p><span>Die Endreinigung wird einmalig pro Buchung berechnet.</span></div></div></div></section>
-<section class="section" id="kalender" style="background:var(--sand)"><div class="wrap"><span class="eyebrow">Verfügbarkeit</span><h2>Aktuelle Belegung prüfen</h2><p class="lead">Blau markierte Tage sind gebucht, grün markierte Tage sind frei. Gebucht vom 28.12.2026 bis einschließlich 04.01.2027.</p><div class="calendar-grid"><div class="calendar-image-card"><h3>Dezember 2026</h3><a href="kalender-dezember-2026.png" target="_blank" rel="noopener"><img src="kalender-dezember-2026.png" alt="Belegungskalender Dezember 2026" loading="lazy"></a></div><div class="calendar-image-card"><h3>Januar 2027</h3><a href="kalender-januar-2027.png" target="_blank" rel="noopener"><img src="kalender-januar-2027.png" alt="Belegungskalender Januar 2027" loading="lazy"></a></div></div></div></section>
+<section class="section" id="kalender" style="background:var(--sand)">
+
+<style>
+.seeperle-calendar{
+  max-width:750px;
+  margin:30px auto;
+  background:#f8f1e6;
+  border:1px solid #e2d3bc;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 15px 40px rgba(22,58,82,.15);
+  font-family:Georgia,serif;
+}
+
+/* Originalbild mit Ostsee und Anker */
+.seeperle-calendar-header{
+  width:100%;
+  aspect-ratio:1024/355;
+  background-image:url('kalender-dezember-2026.png');
+  background-size:100% auto;
+  background-position:center top;
+  background-repeat:no-repeat;
+}
+
+/* Monatsnavigation */
+.seeperle-month-navigation{
+  background:#204c70;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:18px;
+  color:white;
+}
+
+.seeperle-month-navigation button{
+  background:#fff;
+  color:#204c70;
+  border:0;
+  border-radius:8px;
+  padding:12px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.seeperle-month-navigation button:disabled{
+  opacity:.35;
+  cursor:default;
+}
+
+.seeperle-month-navigation button:focus-visible{
+  outline:3px solid #e1ad45;
+  outline-offset:3px;
+}
+
+#seeperle-month-title{
+  text-align:center;
+  font-size:clamp(16px,3vw,25px);
+  letter-spacing:1px;
+}
+
+/* Kalender */
+.seeperle-calendar-body{
+  padding:20px;
+  background:linear-gradient(
+    180deg,
+    #f8f1e6,
+    #fffaf2
+  );
+}
+
+.seeperle-calendar-grid{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:3px;
+}
+
+.seeperle-day{
+  min-width:0;
+  min-height:70px;
+  background:#dce9dc;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  color:#245b3c;
+  font-family:Georgia,serif;
+  border:1px solid #fff;
+  border-radius:4px;
+}
+
+.seeperle-day.booked{
+  background:#c7d9e9;
+  color:#17466d;
+}
+
+.seeperle-day.empty{
+  background:transparent;
+  border:0;
+}
+
+.seeperle-weekday{
+  background:#204c70;
+  color:white;
+  text-align:center;
+  padding:10px 2px;
+  font-family:Arial,sans-serif;
+  font-size:12px;
+  font-weight:bold;
+}
+
+.seeperle-date{
+  font-size:20px;
+  font-weight:bold;
+}
+
+.seeperle-symbol{
+  font-size:20px;
+  margin-top:4px;
+}
+
+.seeperle-status{
+  font:700 10px Arial,sans-serif;
+  letter-spacing:.4px;
+}
+
+.seeperle-legend{
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  padding:20px 5px;
+  font-family:Arial,sans-serif;
+  font-weight:bold;
+  color:#204c70;
+}
+
+.seeperle-calendar-footer{
+  text-align:center;
+  padding:20px;
+  border-top:1px solid #dccbb3;
+  color:#204c70;
+}
+
+@media(max-width:560px){
+  .seeperle-calendar-body{padding:8px}
+  .seeperle-calendar-grid{gap:2px}
+  .seeperle-day{min-height:52px}
+  .seeperle-date{font-size:15px}
+  .seeperle-symbol{font-size:15px}
+  .seeperle-status{font-size:8px}
+  .seeperle-weekday{font-size:10px}
+  .seeperle-month-navigation{padding:10px;gap:5px}
+  .seeperle-month-navigation button{padding:8px;font-size:12px}
+}
+</style>
+
+<div class="wrap">
+
+  <span class="eyebrow">Verfügbarkeit</span>
+  <h2>Unser Belegungskalender</h2>
+
+  <div class="seeperle-calendar">
+
+    <div class="seeperle-calendar-header"></div>
+
+    <div class="seeperle-month-navigation">
+
+      <button id="seeperle-prev" type="button">
+        ❮ Zurück
+      </button>
+
+      <strong id="seeperle-month-title"
+              aria-live="polite"></strong>
+
+      <button id="seeperle-next" type="button">
+        Weiter ❯
+      </button>
+
+    </div>
+
+    <div class="seeperle-calendar-body">
+
+      <div class="seeperle-calendar-grid"
+           id="seeperle-days"></div>
+
+      <div class="seeperle-legend">
+        <span>🟢 FREI</span>
+        <span>🔵 GEBUCHT</span>
+      </div>
+
+      <div class="seeperle-calendar-footer">
+        ⚓ Seeperle Bansin<br>
+        <small>Verfügbarkeit auf Anfrage</small>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+(function(){
+
+const root=document.querySelector("#kalender");
+const grid=root.querySelector("#seeperle-days");
+const title=root.querySelector("#seeperle-month-title");
+const prev=root.querySelector("#seeperle-prev");
+const next=root.querySelector("#seeperle-next");
+
+let monthIndex=0;
+
+const bookings=[
+  ["2026-12-28","2027-01-04"]
+];
+
+function dateKey(y,m,d){
+  return y+"-"+
+    String(m+1).padStart(2,"0")+"-"+
+    String(d).padStart(2,"0");
+}
+
+function isBooked(date){
+  return bookings.some(([start,end])=>
+    date>=start && date<=end
+  );
+}
+
+function render(){
+
+  const absoluteMonth=11+monthIndex;
+  const year=2026+Math.floor(absoluteMonth/12);
+  const month=absoluteMonth%12;
+
+  title.textContent=new Intl.DateTimeFormat("de-DE",{
+    month:"long",
+    year:"numeric"
+  }).format(new Date(year,month,1));
+
+  grid.replaceChildren();
+
+  const weekdays=["MO","DI","MI","DO","FR","SA","SO"];
+
+  weekdays.forEach(day=>{
+    const cell=document.createElement("div");
+    cell.className="seeperle-weekday";
+    cell.textContent=day;
+    grid.appendChild(cell);
+  });
+
+  const firstDay=
+    (new Date(year,month,1).getDay()+6)%7;
+
+  const daysInMonth=
+    new Date(year,month+1,0).getDate();
+
+  for(let i=0;i<firstDay;i++){
+    const cell=document.createElement("div");
+    cell.className="seeperle-day empty";
+    grid.appendChild(cell);
+  }
+
+  for(let day=1;day<=daysInMonth;day++){
+
+    const date=dateKey(year,month,day);
+    const booked=isBooked(date);
+
+    const cell=document.createElement("div");
+    cell.className="seeperle-day"+
+      (booked?" booked":"");
+
+    const dateText=document.createElement("div");
+    dateText.className="seeperle-date";
+    dateText.textContent=
+      String(day).padStart(2,"0")+".";
+
+    const symbol=document.createElement("div");
+    symbol.className="seeperle-symbol";
+    symbol.textContent=booked?"▣":"✓";
+
+    const status=document.createElement("div");
+    status.className="seeperle-status";
+    status.textContent=booked?"GEBUCHT":"FREI";
+
+    cell.append(dateText,symbol,status);
+    grid.appendChild(cell);
+  }
+
+  prev.disabled=monthIndex===0;
+  next.disabled=monthIndex===12;
+}
+
+prev.addEventListener("click",()=>{
+  if(monthIndex>0){
+    monthIndex--;
+    render();
+  }
+});
+
+next.addEventListener("click",()=>{
+  if(monthIndex<12){
+    monthIndex++;
+    render();
+  }
+});
+
+render();
+
+})();
+</script>
+
+</section>
 <section class="section" id="gaestebewertungen">
 
   <div class="wrap">

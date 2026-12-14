@@ -541,4 +541,167 @@ render();
 <script>
 document.getElementById('bookingForm').addEventListener('submit',e=>{e.preventDefault();const n=name.value,a=arrival.value,d=departure.value,g=guests.value,m=message.value;location.href=`mailto:SeeperleBansin@gmail.com?subject=${encodeURIComponent(`Buchungsanfrage: ${a} bis ${d}`)}&body=${encodeURIComponent(`Hallo,\n\nName: ${n}\nAnreise: ${a}\nAbreise: ${d}\nGäste: ${g}\n\n${m}`)}`});
 document.getElementById('reviewForm').addEventListener('submit',e=>{e.preventDefault();const n=reviewName.value,t=stayMonth.value,r=document.querySelector('input[name="rating"]:checked').value,x=reviewText.value;location.href=`mailto:SeeperleBansin@gmail.com?subject=${encodeURIComponent(`Bewertung Seeperle Bansin: ${r} Sterne`)}&body=${encodeURIComponent(`Anzeigename: ${n}\nReisezeitraum: ${t}\nBewertung: ${r} von 5 Sternen\n\n${x}\n\nIch stimme der Veröffentlichung nach Prüfung zu.`)}`});
-</script></body></html>
+</script>
+<!-- INTERAKTIVE BILDERGALERIE -->
+
+<style>
+.seeperle-lightbox {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:rgba(8,29,42,.95);
+  align-items:center;
+  justify-content:center;
+  padding:65px 55px;
+}
+
+.seeperle-lightbox.open {
+  display:flex;
+}
+
+.seeperle-lightbox img {
+  width:auto;
+  max-width:100%;
+  max-height:85vh;
+  height:auto;
+  object-fit:contain;
+  border-radius:10px;
+}
+
+.seeperle-lightbox button {
+  position:absolute;
+  background:#2a8c8c;
+  color:white;
+  border:0;
+  border-radius:50%;
+  width:44px;
+  height:44px;
+  font-size:23px;
+  cursor:pointer;
+}
+
+#lightbox-close {top:15px;right:15px}
+#lightbox-prev {left:8px;top:50%;transform:translateY(-50%)}
+#lightbox-next {right:8px;top:50%;transform:translateY(-50%)}
+
+.gallery figure {
+  cursor:pointer;
+}
+
+.gallery figure:focus-visible {
+  outline:3px solid #e1ad45;
+  outline-offset:3px;
+}
+</style>
+
+<div class="seeperle-lightbox"
+     id="seeperle-lightbox"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Bildergalerie">
+
+  <button id="lightbox-close" type="button"
+          aria-label="Schließen">×</button>
+
+  <button id="lightbox-prev" type="button"
+          aria-label="Vorheriges Bild">❮</button>
+
+  <img id="lightbox-image"
+       alt="Ferienwohnung Seeperle Bansin">
+
+  <button id="lightbox-next" type="button"
+          aria-label="Nächstes Bild">❯</button>
+
+</div>
+
+<script>
+(function(){
+
+const images=[
+  ...document.querySelectorAll("#bilder .gallery img")
+];
+
+if(!images.length) return;
+
+const box=document.getElementById("seeperle-lightbox");
+const display=document.getElementById("lightbox-image");
+
+let current=0;
+let previousFocus=null;
+
+function show(index){
+  current=(index+images.length)%images.length;
+  display.src=images[current].src;
+  display.alt=images[current].alt;
+}
+
+function close(){
+  box.classList.remove("open");
+  previousFocus?.focus();
+}
+
+images.forEach((image,index)=>{
+
+  const figure=image.closest("figure");
+  figure.tabIndex=0;
+  figure.setAttribute("role","button");
+  figure.setAttribute(
+    "aria-label","Bild vergrößern: "+image.alt
+  );
+
+  function open(){
+    previousFocus=document.activeElement;
+    show(index);
+    box.classList.add("open");
+    document.getElementById("lightbox-close").focus();
+  }
+
+  figure.addEventListener("click",open);
+
+  figure.addEventListener("keydown",e=>{
+    if(e.key==="Enter" || e.key===" "){
+      e.preventDefault();
+      open();
+    }
+  });
+
+});
+
+document.getElementById("lightbox-close")
+  .addEventListener("click",close);
+
+document.getElementById("lightbox-prev")
+  .addEventListener("click",()=>show(current-1));
+
+document.getElementById("lightbox-next")
+  .addEventListener("click",()=>show(current+1));
+
+document.addEventListener("keydown",e=>{
+  if(!box.classList.contains("open")) return;
+
+  if(e.key==="Escape") close();
+  if(e.key==="ArrowLeft") show(current-1);
+  if(e.key==="ArrowRight") show(current+1);
+
+  if(e.key==="Tab"){
+    const controls=[
+      document.getElementById("lightbox-close"),
+      document.getElementById("lightbox-prev"),
+      document.getElementById("lightbox-next")
+    ];
+
+    const i=controls.indexOf(document.activeElement);
+
+    if(i!==-1){
+      e.preventDefault();
+      controls[
+        (i+(e.shiftKey?-1:1)+controls.length)%controls.length
+      ].focus();
+    }
+  }
+});
+
+})();
+</script>  
+</body></html>

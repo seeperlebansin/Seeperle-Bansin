@@ -716,7 +716,81 @@ showReview();
 
 </section>
 <section class="section" id="bewerten" style="background:#f1f6f6"><div class="wrap"><span class="eyebrow">Ihre Meinung zählt</span><h2>Seeperle Bansin bewerten</h2><div class="review-grid"><div class="review-preview"><div class="stars">★★★★★</div><h3>Danke für Ihre Rückmeldung</h3><p>Ihr Feedback gibt zukünftigen Gästen einen authentischen Eindruck. Bewertungen werden erst nach Ihrer Freigabe und unserer Prüfung veröffentlicht.</p></div><div class="review-form-card"><form class="form" id="reviewForm"><label for="reviewName">Anzeigename</label><input id="reviewName" required placeholder="z. B. Familie M."><label>Bewertung</label><div class="stars-input"><input type="radio" id="star5" name="rating" value="5" required><label for="star5">★</label><input type="radio" id="star4" name="rating" value="4"><label for="star4">★</label><input type="radio" id="star3" name="rating" value="3"><label for="star3">★</label><input type="radio" id="star2" name="rating" value="2"><label for="star2">★</label><input type="radio" id="star1" name="rating" value="1"><label for="star1">★</label></div><label for="stayMonth">Reisezeitraum</label><input id="stayMonth" type="month" required><label for="reviewText">Ihre Bewertung</label><textarea id="reviewText" required maxlength="1200"></textarea><label class="checkline"><input type="checkbox" required><span>Ich stimme der Veröffentlichung nach Prüfung zu.</span></label><button class="btn btn-primary" type="submit">Bewertung per E-Mail senden</button><p class="note">Die Website speichert keine Daten. Ihr E-Mail-Programm wird geöffnet.</p></form></div></div></div></section>
-<section class="section" id="lage"><div class="wrap location-grid"><div><span class="eyebrow">Ruhig und gut angebunden</span><h2>Die Lage in Bansin</h2><div class="distances"><div class="distance"><b>150 m</b><span>Gothensee</span></div><div class="distance"><b>750 m</b><span>Bahnhof</span></div><div class="distance"><b>950 m</b><span>Lidl</span></div><div class="distance"><b>1,9 km</b><span>Ostseestrand</span></div></div></div><iframe class="map" title="Karte Seeperle Bansin" loading="lazy" src="https://www.google.com/maps?q=Dorf%20Bansin%2023a%2C%2017429%20Heringsdorf&output=embed"></iframe></div></section>
+<!-- INTERAKTIVER URLAUBSFUEHRER SEEPERLE BANSIN -->
+ 
+<section class="section" id="lage">
+ 
+<style>
+ 
+/* MARITIMER URLAUBSFUEHRER */
+ 
+.seeperle-guide {
+  margin-top:35px;
+  background:#f8f1e6;
+  border:1px solid #e2d3bc;
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 15px 40px rgba(22,58,82,.12);
+}
+ 
+.seeperle-guide-header {
+  background:linear-gradient(135deg,#163a52,#2a8c8c);
+  color:white;
+  padding:35px 20px;
+  text-align:center;
+}
+ 
+.seeperle-guide-header h3 {
+  font-family:Georgia,serif;
+  font-size:30px;
+  margin:10px 0;
+  color:white;
+}
+ 
+.seeperle-guide-header p {
+  margin:0;
+}
+ 
+.seeperle-guide-body {
+  padding:25px;
+}
+ 
+.seeperle-categories {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+  margin-bottom:30px;
+}
+ 
+.seeperle-category {
+  background:white;
+  border:1px solid #dce5e7;
+  border-radius:14px;
+  padding:17px 8px;
+  cursor:pointer;
+  font:700 14px Arial,sans-serif;
+  color:#163a52;
+  text-align:center;
+}
+ 
+.seeperle-category span {
+  display:block;
+  font-size:28px;
+  margin-bottom:7px;
+}
+ 
+.seeperle-category:hover,
+.seeperle-category.active {
+  background:#204c70;
+  color:white;
+  border-color:#204c70;
+}
+ 
+.seeperle-category:focus-visible,
+.seeperle-place:focus-visible {
+  outline:3px solid #e1ad45;
+  outline-offset:3px;
+
 <section class="section" id="kontakt" style="background:#f1f6f6"><div class="wrap booking-grid"><div><span class="eyebrow">Direkt anfragen</span><h2>Ihre Buchungsanfrage</h2><p><strong>E-Mail:</strong> <a href="mailto:SeeperleBansin@gmail.com">SeeperleBansin@gmail.com</a></p></div><div class="booking-card"><form class="form" id="bookingForm"><label for="name">Name</label><input id="name" required><label for="arrival">Anreise</label><input id="arrival" type="date" required><label for="departure">Abreise</label><input id="departure" type="date" required><label for="guests">Gäste</label><select id="guests"><option>1 Person</option><option>2 Personen</option><option>3 Personen</option><option>4 Personen</option></select><label for="message">Nachricht</label><textarea id="message"></textarea><button class="btn btn-primary" type="submit">E-Mail-Anfrage vorbereiten</button></form></div></div></section>
 </main><footer class="footer"><div class="wrap footer-grid"><div><div class="brand">SEEPERLE BANSIN</div><p>Ferienwohnung zwischen Gothensee und Ostseestrand.</p></div><div><strong>Kontakt</strong><p><a href="mailto:SeeperleBansin@gmail.com">SeeperleBansin@gmail.com</a></p></div><div><strong>Impressum</strong><p>Robin Schukat<br>Eichenweg 7<br>16727 Oberkrämer</p></div></div></footer><a class="mobile-cta" href="#kontakt">Buchung anfragen</a>
 <script>

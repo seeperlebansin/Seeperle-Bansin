@@ -457,81 +457,262 @@ render();
 </section>
 <section class="section" id="gaestebewertungen">
 
-  <div class="wrap">
+<style>
+.seeperle-rating {
+  text-align:center;
+  background:#f5eee1;
+  padding:30px;
+  border-radius:20px;
+  margin:30px 0;
+}
 
-    <span class="eyebrow">Gästestimmen</span>
+.seeperle-rating .rating-stars {
+  color:#e1ad45;
+  font-size:35px;
+  letter-spacing:5px;
+}
 
-    <h2>Das sagen unsere Gäste</h2>
+.seeperle-rating .rating-number {
+  font-size:34px;
+  font-weight:bold;
+  color:#163a52;
+}
 
-    <p class="lead">
-      Lesen Sie die Erfahrungen unserer Gäste in der Seeperle Bansin.
-    </p>
+.seeperle-rating .rating-count {
+  color:#65737c;
+}
 
-    <div class="reviews">
+.seeperle-review-slider {
+  max-width:700px;
+  margin:30px auto;
+}
 
-      <!-- BEWERTUNG 1: HEINRICH BREDOW -->
+.seeperle-review-slider .review-card {
+  display:none;
+  text-align:center;
+  padding:35px;
+}
 
-      <article class="review-card">
-        <div class="stars">★★★★★</div>
+.seeperle-review-slider .review-card.active {
+  display:block;
+}
 
-        <h3>Heinrich Bredow</h3>
+.seeperle-review-controls {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:20px;
+  margin-top:20px;
+}
 
-        <p>„Tolles Haus und toller Gastgeber 👍“</p>
+.seeperle-review-controls button {
+  background:#2a8c8c;
+  color:white;
+  border:0;
+  border-radius:30px;
+  padding:12px 20px;
+  font-weight:bold;
+  cursor:pointer;
+}
 
-        <p class="note">
-          Aufenthalt: September 2026
-        </p>
-      </article>
+.seeperle-review-controls button:hover {
+  background:#163a52;
+}
+</style>
 
-      <!-- BEWERTUNG 2: SUSI MIETHE -->
+<div class="wrap">
 
-      <article class="review-card">
-        <div class="stars">★★★★★</div>
+  <span class="eyebrow">Gästestimmen</span>
 
-        <h3>Susi Miethe</h3>
+  <h2>Das sagen unsere Gäste</h2>
 
-        <p>
-          „Liebevoll eingerichtete Ferienwohnung, die keine Wünsche
-          offen lässt. Es ist alles da was man braucht.
-          Super bequeme Betten und Sofa!
-        </p>
+  <!-- GESAMTBEWERTUNG -->
 
-        <p>
-          Tolle Gastgeber mit tollen &amp; hilfreichen Tipps
-          für die Umgebung.
-        </p>
+  <div class="seeperle-rating">
 
-        <p>
-          Wir lieben es dort und kommen wieder!
-          5/5 ☀️“
-        </p>
+    <div class="rating-stars">★★★★★</div>
 
-        <p class="note">
-          Aufenthalt: August 2026
-        </p>
-      </article>
+    <div class="rating-number">
+      5,0 von 5 Sternen
+    </div>
 
-      <!-- BEWERTUNG 3: FAMILIE GLÄSER -->
-
-      <article class="review-card">
-        <div class="stars">★★★★★</div>
-
-        <h3>Familie Gläser</h3>
-
-        <p>
-          „Hat alles gut geklappt. Wir hatten einen
-          schönen Urlaub. Wir kommen im nächsten
-          Jahr gerne wieder.“
-        </p>
-
-        <p class="note">
-          Aufenthalt: August 2026
-        </p>
-      </article>
-
+    <div class="rating-count">
+      Basierend auf 4 Gästebewertungen
     </div>
 
   </div>
+
+  <!-- BEWERTUNGEN -->
+
+  <div class="seeperle-review-slider">
+
+    <!-- BEWERTUNG 1 -->
+
+    <article class="review-card active">
+
+      <div class="stars">★★★★★</div>
+
+      <h3>Heinrich Bredow</h3>
+
+      <p>
+        „Tolles Haus und toller Gastgeber 👍“
+      </p>
+
+      <p class="note">
+        Aufenthalt: September 2026
+      </p>
+
+    </article>
+
+    <!-- BEWERTUNG 2 -->
+
+    <article class="review-card">
+
+      <div class="stars">★★★★★</div>
+
+      <h3>Susi Miethe</h3>
+
+      <p>
+        „Liebevoll eingerichtete Ferienwohnung,
+        die keine Wünsche offen lässt.
+        Es ist alles da was man braucht.
+        Super bequeme Betten und Sofa!
+      </p>
+
+      <p>
+        Tolle Gastgeber mit tollen &amp; hilfreichen
+        Tipps für die Umgebung.
+      </p>
+
+      <p>
+        Wir lieben es dort und kommen wieder!
+        5/5 ☀️“
+      </p>
+
+      <p class="note">
+        Aufenthalt: August 2026
+      </p>
+
+    </article>
+
+    <!-- BEWERTUNG 3 -->
+
+    <article class="review-card">
+
+      <div class="stars">★★★★★</div>
+
+      <h3>Familie Gläser</h3>
+
+      <p>
+        „Hat alles gut geklappt.
+        Wir hatten einen schönen Urlaub.
+        Wir kommen im nächsten Jahr gerne wieder.“
+      </p>
+
+      <p class="note">
+        Aufenthalt: August 2026
+      </p>
+
+    </article>
+
+    <!-- BEWERTUNG 4 -->
+
+    <article class="review-card">
+
+      <div class="stars">★★★★★</div>
+
+      <h3>Frank Günzel</h3>
+
+      <p>
+        „Eine idyllische Ferienwohnung mit voll
+        ausgestatteter Küche, gemütlicher Sitzecke,
+        kleiner Terrasse super geeignet für Paare
+        oder Familie mit Kindern, die einen
+        Ostseeurlaub planen. Wunderschön gelegen
+        direkt am kleinen Gothensee.“
+      </p>
+
+      <p class="note">
+        Aufenthalt: August 2026
+      </p>
+
+    </article>
+
+  </div>
+
+  <!-- NAVIGATION -->
+
+  <div class="seeperle-review-controls">
+
+    <button id="review-prev" type="button">
+      ❮ Zurück
+    </button>
+
+    <span id="review-counter">
+      Bewertung 1 von 4
+    </span>
+
+    <button id="review-next" type="button">
+      Weiter ❯
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+(function(){
+
+const section=document.getElementById("gaestebewertungen");
+
+const reviews=[
+  ...section.querySelectorAll(
+    ".seeperle-review-slider .review-card"
+  )
+];
+
+let current=0;
+
+const counter=section.querySelector("#review-counter");
+
+function showReview(){
+
+  reviews.forEach((review,index)=>{
+    review.classList.toggle(
+      "active",
+      index===current
+    );
+  });
+
+  counter.textContent=
+    "Bewertung "+(current+1)+
+    " von "+reviews.length;
+
+}
+
+section.querySelector("#review-prev")
+  .addEventListener("click",()=>{
+
+    current=
+      (current-1+reviews.length)%reviews.length;
+
+    showReview();
+
+  });
+
+section.querySelector("#review-next")
+  .addEventListener("click",()=>{
+
+    current=(current+1)%reviews.length;
+
+    showReview();
+
+  });
+
+showReview();
+
+})();
+</script>
 
 </section>
 <section class="section" id="bewerten" style="background:#f1f6f6"><div class="wrap"><span class="eyebrow">Ihre Meinung zählt</span><h2>Seeperle Bansin bewerten</h2><div class="review-grid"><div class="review-preview"><div class="stars">★★★★★</div><h3>Danke für Ihre Rückmeldung</h3><p>Ihr Feedback gibt zukünftigen Gästen einen authentischen Eindruck. Bewertungen werden erst nach Ihrer Freigabe und unserer Prüfung veröffentlicht.</p></div><div class="review-form-card"><form class="form" id="reviewForm"><label for="reviewName">Anzeigename</label><input id="reviewName" required placeholder="z. B. Familie M."><label>Bewertung</label><div class="stars-input"><input type="radio" id="star5" name="rating" value="5" required><label for="star5">★</label><input type="radio" id="star4" name="rating" value="4"><label for="star4">★</label><input type="radio" id="star3" name="rating" value="3"><label for="star3">★</label><input type="radio" id="star2" name="rating" value="2"><label for="star2">★</label><input type="radio" id="star1" name="rating" value="1"><label for="star1">★</label></div><label for="stayMonth">Reisezeitraum</label><input id="stayMonth" type="month" required><label for="reviewText">Ihre Bewertung</label><textarea id="reviewText" required maxlength="1200"></textarea><label class="checkline"><input type="checkbox" required><span>Ich stimme der Veröffentlichung nach Prüfung zu.</span></label><button class="btn btn-primary" type="submit">Bewertung per E-Mail senden</button><p class="note">Die Website speichert keine Daten. Ihr E-Mail-Programm wird geöffnet.</p></form></div></div></div></section>

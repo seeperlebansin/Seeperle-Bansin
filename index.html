@@ -1,74 +1,124 @@
-<!doctype html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Seeperle Bansin: Ferienwohnung für bis zu 4 Gäste auf Usedom, nahe Gothensee und Ostseestrand.">
-<title>Seeperle Bansin | Ferienwohnung auf Usedom</title>
  
-<style>
-:root{
-  --navy:#163a52;
-  --sea:#2a8c8c;
-  --sand:#f5eee1;
-  --ink:#24313a;
-  --muted:#65737c;
-  --line:#dce5e7;
-  --gold:#e1ad45;
-  --shadow:0 18px 50px #163a5224;
-}
-[hidden]{display:none!important}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-  color:var(--ink);
-  background:#fbfcfc;
-}
-a{color:inherit}
-img{display:block;width:100%;height:100%;object-fit:cover}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-button:disabled{cursor:not-allowed;opacity:.45}
-button:focus-visible,a:focus-visible,input:focus-visible,
-textarea:focus-visible,select:focus-visible{
-  outline:3px solid var(--gold);
-  outline-offset:3px;
-}
-.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
-.section{padding:78px 0}
-.section h2{
-  font-size:clamp(2rem,4vw,3.1rem);
-  line-height:1.15;
-  margin:.3rem 0 1rem;
-  color:var(--navy);
-}
-.eyebrow{
-  color:var(--sea);
-  font-weight:800;
-  text-transform:uppercase;
-  letter-spacing:.13em;
-  font-size:.78rem;
-}
-.lead{max-width:780px;color:var(--muted);font-size:1.08rem}
-.note{color:var(--muted);font-size:.86rem}
+    num.textContent=String(d).padStart(2,'0')+'.';
+    sym.className='cal-symbol';
+    sym.textContent=booked?'▣':'✓';
+    status.className='cal-status';
+    status.textContent=booked?'GEBUCHT':'FREI';
  
-/* Navigation und Startseite */
-.nav{
-  position:absolute;
-  z-index:5;
-  inset:0 0 auto;
-  padding:18px 0;
-  color:#fff;
+    el.append(num,sym,status);
+    el.addEventListener('click',()=>chooseDay(key));
+    grid.append(el);
+  }
+ 
+  $('cal-prev').disabled=monthIndex===0;
+  $('cal-next').disabled=monthIndex===12;
 }
-.nav .wrap{display:flex;justify-content:space-between;gap:18px}
-.brand{font-weight:900;letter-spacing:.08em}
-.navlinks{display:flex;gap:16px;flex-wrap:wrap}
-.navlinks a{text-decoration:none;font-size:.9rem;font-weight:700}
-.hero{
-  min-height:88vh;
-  display:grid;
-  align-items:end;
-  color:white;
-  background:
+ 
+$('cal-prev').addEventListener('click',()=>{
+  if(monthIndex>0){monthIndex--;renderCalendar();}
+});
+$('cal-next').addEventListener('click',()=>{
+  if(monthIndex<12){monthIndex++;renderCalendar();}
+});
+$('cal-reset').addEventListener('click',()=>{
+  arrivalDate=null;
+  departureDate=null;
+  updatePrice();
+  renderCalendar();
+});
+$('cal-request').addEventListener('click',()=>{
+  if(!arrivalDate||!departureDate) return;
+  $('arrival').value=arrivalDate;
+  $('departure').value=departureDate;
+  $('kontakt').scrollIntoView({behavior:'smooth'});
+  $('name').focus({preventScroll:true});
+});
+ 
+updatePrice();
+renderCalendar();
+ 
+/* BEWERTUNGEN */
+const reviewCards=[...document.querySelectorAll('#review-slider .review-card')];
+let reviewIndex=0;
+ 
+function renderReviews(){
+  reviewCards.forEach((r,i)=>r.hidden=i!==reviewIndex);
+  $('review-counter').textContent=
+    `Bewertung ${reviewIndex+1} von ${reviewCards.length}`;
+}
+ 
+$('review-prev').addEventListener('click',()=>{
+  reviewIndex=(reviewIndex+reviewCards.length-1)%reviewCards.length;
+  renderReviews();
+});
+$('review-next').addEventListener('click',()=>{
+  reviewIndex=(reviewIndex+1)%reviewCards.length;
+  renderReviews();
+});
+renderReviews();
+ 
+/* URLAUBSFÜHRER */
+const guideData=[
+  {
+    name:'Restaurants',icon:'🍽️',
+    places:[
+      ['Regionale Küche in Bansin',
+       'Restaurants mit regionalen Spezialitäten und gemütlicher Atmosphäre.',
+       'Restaurants regionale Küche Bansin Usedom'],
+      ['Italienisch essen',
+       'Pizza, Pasta und mediterrane Küche in den Kaiserbädern.',
+       'Italienisches Restaurant Bansin Heringsdorf'],
+      ['Cafés an der Promenade',
+       'Kaffee und Kuchen am Meer.',
+       'Café Strandpromenade Bansin'],
+      ['Restaurants in Heringsdorf',
+       'Gastronomie rund um Promenade und Seebrücke.',
+       'Restaurants Seebrücke Heringsdorf']
+    ]
+  },
+  {
+    name:'Fischbrötchen',icon:'🐟',
+    places:[
+      ['Fischbrötchen in Bansin',
+       'Fischimbisse in der Nähe des Strandes entdecken.',
+       'Fischbrötchen Bansin'],
+      ['Fischimbisse Heringsdorf',
+       'Fisch und maritime Spezialitäten.',
+       'Fischimbiss Heringsdorf Usedom'],
+      ['Fischräuchereien',
+       'Geräucherter Fisch auf Usedom.',
+       'Fischräucherei Usedom']
+    ]
+  },
+  {
+    name:'Familienausflüge',icon:'🍓',
+    places:[
+      ['Karls Erlebnis-Dorf Koserow',
+       'Erdbeerprodukte, Manufakturen und Familienattraktionen.',
+       'Karls Erlebnis-Dorf Koserow',
+       'https://karls.de/koserow/'],
+      ['Schmetterlingsfarm Trassenheide',
+       'Tropische Schmetterlinge beobachten.',
+       'Schmetterlingsfarm Trassenheide'],
+      ['Die Welt steht Kopf',
+       'Das ungewöhnliche umgedrehte Haus in Trassenheide.',
+       'Die Welt steht Kopf Trassenheide'],
+      ['Tropenzoo Bansin',
+       'Exotische Tiere und Familienerlebnis.',
+       'Tropenzoo Bansin'],
+      ['Spielplätze Bansin',
+       'Spielmöglichkeiten für Kinder in der Umgebung.',
+       'Spielplatz Bansin Usedom'],
+      ['Baumwipfelpfad Usedom',
+       'Wald und Aussicht aus neuer Perspektive.',
+       'Baumwipfelpfad Usedom Heringsdorf']
+    ]
+  },
+  {
+    name:'Freizeit & Kino',icon:'🎬',
+    places:[
+      ['Kino auf Usedom',
+       'Kinoprogramme und Spielstätten in der Region suchen.',
+       'Kino Usedom Bansin Heringsdorf'],
+      ['Phänomenta Peenemünde',
+       'Naturwissenschaftliche Experimente zum Mitmachen.',

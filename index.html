@@ -173,7 +173,13 @@
 'use strict';const $=id=>document.getElementById(id);const eur=n=>n.toLocaleString('de-DE',{style:'currency',currency:'EUR'});const dateUTC=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d))};const keyUTC=d=>d.toISOString().slice(0,10);const dateText=s=>new Intl.DateTimeFormat('de-DE',{timeZone:'UTC'}).format(dateUTC(s));
 /* Raumgruppen: Weitere Fotos spaeter nur in das passende images-Array aufnehmen. */
 const rooms=[
- {name:'Wohnbereich',icon:'🛋️',images:['wohnzimmer mit heller couch.jpeg','Sally KI (2).png']},
+ {name:'Wohnbereich',icon:'🛋️',images:[
+  'seeperle-titelbild.jpg',
+  'wohnzimmer-gesamtansicht.jpg',
+  'wohnzimmer-sofa-treppe.jpg',
+  'wohnzimmer-blick-bad.jpg',
+  'wohnzimmer-couch-teppich.jpg'
+]},
  {name:'Schlafzimmer 1',icon:'🛏️',images:['Airbnb KI (2).png']},
  {name:'Schlafzimmer 2',icon:'🛏️',images:['schlafzimmer mit teppich.jpeg']},
  {name:'Badezimmer',icon:'🚿',images:['Badezimmer-1.jpg']},
